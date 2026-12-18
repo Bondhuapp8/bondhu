@@ -402,7 +402,7 @@ oldReplies.forEach(function(oldReply, replyIndex) {
     localStorage.getItem(nestedKey) || '[]'
   );
 
-  nestedReplies.forEach(function(nestedReply) {
+  nestedReplies.forEach(function(nestedReply, replyIndex) {
     const nestedText = document.createElement('p');
     nestedText.textContent = '↳ ' + nestedReply;
     nestedText.style.marginLeft = '50px';
@@ -413,16 +413,31 @@ oldReplies.forEach(function(oldReply, replyIndex) {
   btn.textContent = emoji;
   btn.style.margin = '3px';
   btn.style.fontSize = '18px';
+const reactionKey =
+  'bondhuReaction_' +
+  posts.indexOf(post) + '_' +
+  commentIndex + '_' +
+  replyIndex;
 
-  btn.onclick = function() {
-    alert('তুমি ' + emoji + ' Reaction দিয়েছো!');
-  };
+let savedReaction = localStorage.getItem(reactionKey);
+
+if (savedReaction === emoji) {
+  btn.style.backgroundColor = '#ffcccc';
+}
+
+btn.onclick = function() {
+  savedReaction = emoji;
+
+  localStorage.setItem(reactionKey, emoji);
+
+  displayPosts();
+};
 
   reactionBox.appendChild(btn);
 });
-
+commentList.appendChild(nestedText);
 commentList.appendChild(reactionBox);
-    commentList.appendChild(nestedText);
+
   });
 });
 });
