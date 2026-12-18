@@ -355,11 +355,59 @@ commentList.appendChild(replyButton);
   localStorage.getItem(replyKey) || '[]'
 );
 
-oldReplies.forEach(function(oldReply) {
-  const oldReplyText = document.createElement('p');
-  oldReplyText.textContent = '↳ ' + oldReply;
-  oldReplyText.style.marginLeft = '25px';
-  commentList.appendChild(oldReplyText);
+oldReplies.forEach(function(oldReply, replyIndex) {
+  const replyText = document.createElement('p');
+  replyText.textContent = '↳ ' + oldReply;
+  replyText.style.marginLeft = '25px';
+  commentList.appendChild(replyText);
+
+  const nestedButton = document.createElement('button');
+  nestedButton.textContent = '↩️ Reply';
+  nestedButton.style.marginLeft = '35px';
+
+  nestedButton.onclick = function() {
+    const nestedReply = prompt('Write a reply:');
+
+    if (nestedReply && nestedReply.trim()) {
+      const nestedKey =
+        'bondhuNested_' +
+        posts.indexOf(post) + '_' +
+        commentIndex + '_' +
+        replyIndex;
+
+      const nestedReplies = JSON.parse(
+        localStorage.getItem(nestedKey) || '[]'
+      );
+
+      nestedReplies.push(nestedReply.trim());
+
+      localStorage.setItem(
+        nestedKey,
+        JSON.stringify(nestedReplies)
+      );
+
+      displayPosts();
+    }
+  };
+
+  commentList.appendChild(nestedButton);
+
+  const nestedKey =
+    'bondhuNested_' +
+    posts.indexOf(post) + '_' +
+    commentIndex + '_' +
+    replyIndex;
+
+  const nestedReplies = JSON.parse(
+    localStorage.getItem(nestedKey) || '[]'
+  );
+
+  nestedReplies.forEach(function(nestedReply) {
+    const nestedText = document.createElement('p');
+    nestedText.textContent = '↳ ' + nestedReply;
+    nestedText.style.marginLeft = '50px';
+    commentList.appendChild(nestedText);
+  });
 });
 });
 
