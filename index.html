@@ -406,6 +406,22 @@ oldReplies.forEach(function(oldReply, replyIndex) {
     const nestedText = document.createElement('p');
     nestedText.textContent = '↳ ' + nestedReply;
     nestedText.style.marginLeft = '50px';
+   const reactionBox = document.createElement('div');
+
+['👍', '❤️', '😂', '😢', '😡'].forEach(function(emoji) {
+  const btn = document.createElement('button');
+  btn.textContent = emoji;
+  btn.style.margin = '3px';
+  btn.style.fontSize = '18px';
+
+  btn.onclick = function() {
+    alert('তুমি ' + emoji + ' Reaction দিয়েছো!');
+  };
+
+  reactionBox.appendChild(btn);
+});
+
+commentList.appendChild(reactionBox);
     commentList.appendChild(nestedText);
   });
 });
