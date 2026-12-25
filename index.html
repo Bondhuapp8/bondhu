@@ -134,6 +134,14 @@ function registerUser(event) {
 <h2>স্বাগতম, <span id="welcomeName"></span>!</h2>
 <p>Bondhu App-এ তোমাকে স্বাগতম।</p>
   <button onclick="logoutUser()">Logout</button>
+  <button onclick="showNotifications()">
+🔔 Notifications <span id="notificationCount">0</span>
+</button>
+
+<div id="notificationList" style="display:none; background:white; padding:15px; margin:10px 0; border-radius:10px;">
+<h3>Notifications</h3>
+<div id="notificationItems"></div>
+</div>
   <h3>My Profile</h3>
   <img id="profilePicture" src="" 
 style="width:100px;height:100px;border-radius:50%;object-fit:cover;">
@@ -148,7 +156,15 @@ style="width:100px;height:100px;border-radius:50%;object-fit:cover;">
 </div>
 
 <script>
+function showNotifications() {
+  const list = document.getElementById('notificationList');
 
+  if (list.style.display === 'none') {
+    list.style.display = 'block';
+  } else {
+    list.style.display = 'none';
+  }
+}
 function loginUser(event) {
  event.preventDefault();
 
