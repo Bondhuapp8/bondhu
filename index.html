@@ -246,14 +246,25 @@ function displayPosts() {
     return post;
   });
 
-  posts.forEach(function(post) {
+  posts.forEach(function(post, postIndex) {
     const item = document.createElement('div');
     item.style.position = 'relative';
 
     const text = document.createElement('p');
     text.textContent = post.text || '';
     item.appendChild(text);
+const deleteButton = document.createElement('button');
+deleteButton.textContent = '🗑️ Delete';
 
+deleteButton.onclick = function() {
+  if (confirm('তুমি কি এই পোস্টটি ডিলিট করতে চাও?')) {
+    posts.splice(postIndex, 1);
+    localStorage.setItem('bondhuPosts', JSON.stringify(posts));
+    displayPosts();
+  }
+};
+
+item.appendChild(deleteButton);
     if (post.image) {
       const img = document.createElement('img');
       img.src = post.image;
