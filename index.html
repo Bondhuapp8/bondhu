@@ -165,6 +165,37 @@ function showNotifications() {
     list.style.display = 'none';
   }
 }
+ let notifications = JSON.parse(
+  localStorage.getItem('bondhuNotifications')
+) || [];
+
+function addNotification(message) {
+  notifications.unshift(message);
+
+  localStorage.setItem(
+    'bondhuNotifications',
+    JSON.stringify(notifications)
+  );
+
+  displayNotifications();
+}
+
+function displayNotifications() {
+  const items = document.getElementById('notificationItems');
+  const count = document.getElementById('notificationCount');
+
+  items.innerHTML = '';
+
+  notifications.forEach(function(notification) {
+    const p = document.createElement('p');
+    p.textContent = '🔔 ' + notification;
+    items.appendChild(p);
+  });
+
+  count.textContent = notifications.length;
+}
+
+displayNotifications();
 function loginUser(event) {
  event.preventDefault();
 
