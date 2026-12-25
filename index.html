@@ -252,6 +252,25 @@ function displayPosts() {
 
     const text = document.createElement('p');
     text.textContent = post.text || '';
+   const editButton = document.createElement('button');
+editButton.textContent = '✏️ Edit';
+
+editButton.onclick = function() {
+  const newText = prompt('তোমার পোস্ট পরিবর্তন করো:', post.text);
+
+  if (newText !== null && newText.trim() !== '') {
+    post.text = newText.trim();
+
+    localStorage.setItem(
+      'bondhuPosts',
+      JSON.stringify(posts)
+    );
+
+    displayPosts();
+  }
+};
+
+item.appendChild(editButton);
     item.appendChild(text);
 const deleteButton = document.createElement('button');
 deleteButton.textContent = '🗑️ Delete';
